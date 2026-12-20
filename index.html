@@ -1,15 +1,277 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta http-equiv="refresh" content="0; url=https://online-shop-tj.github.io/shop/">
-<title>Магазин</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Online Shop Таджикистан — товары с доставкой по Душанбе</title>
+<meta name="description" content="Магазин одежды и товаров с доставкой по Душанбе. Заказ через WhatsApp.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23142a4a'/%3E%3Cpath d='M20 24h24l-3 22H23z' fill='none' stroke='%23f0b429' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M25 24v-4a7 7 0 0 1 14 0v4' fill='none' stroke='%23f0b429' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --dark:#142a4a; --dark2:#0d1f38; --gold:#f0b429; --gold2:#ffd469;
+    --ink:#1c2333; --muted:#5d6a82; --bg:#f7f6f2; --card:#ffffff; --green:#25d366;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:"PT Sans",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+  img,svg{max-width:100%}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+  h2{font-size:28px;margin-bottom:6px}
+  .sub{color:var(--muted);margin-bottom:28px}
+
+  /* шапка */
+  header{position:sticky;top:0;z-index:10;background:rgba(13,31,56,.96);color:#fff;backdrop-filter:blur(6px)}
+  .bar{display:flex;align-items:center;gap:14px;padding:12px 0}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:bold;font-size:18px;letter-spacing:.3px;text-decoration:none;color:#fff}
+  .logo .mark{width:36px;height:36px;border-radius:9px;background:var(--dark);border:2px solid var(--gold);display:grid;place-items:center;flex:none}
+  nav{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap}
+  nav a{color:#dfe7f4;text-decoration:none;font-size:15px;padding:4px 2px;border-bottom:2px solid transparent;transition:.2s}
+  nav a:hover{color:var(--gold2);border-color:var(--gold)}
+  @media(max-width:640px){nav{display:none}}
+
+  /* герой */
+  .hero{background:linear-gradient(135deg,var(--dark2) 0%,var(--dark) 60%,#1d3f6e 100%);color:#fff;padding:64px 0 72px;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-80px;top:-80px;width:320px;height:320px;border-radius:50%;border:30px solid rgba(240,180,41,.15)}
+  .hero::before{content:"";position:absolute;left:-60px;bottom:-120px;width:260px;height:260px;border-radius:50%;background:rgba(240,180,41,.08)}
+  .hero h1{font-size:36px;line-height:1.2;max-width:620px}
+  .hero h1 em{color:var(--gold2);font-style:normal}
+  .hero p{margin:16px 0 26px;max-width:520px;color:#dfe7f4;font-size:17px}
+  .btnrow{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:9px;padding:13px 24px;border-radius:12px;font-weight:bold;font-size:16px;text-decoration:none;transition:.2s;cursor:pointer;border:0}
+  .btn-gold{background:var(--gold);color:#201a05}
+  .btn-gold:hover{background:var(--gold2);transform:translateY(-2px)}
+  .btn-wa{background:var(--green);color:#fff}
+  .btn-wa:hover{filter:brightness(1.08);transform:translateY(-2px)}
+  .btn-ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.4)}
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold2)}
+
+  /* секции */
+  section{padding:56px 0}
+  .num{color:var(--gold);font-weight:bold}
+
+  /* каталог */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:22px}
+  .card{background:var(--card);border-radius:14px;overflow:hidden;box-shadow:0 2px 10px rgba(20,42,74,.07);transition:.25s;display:flex;flex-direction:column}
+  .card:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(20,42,74,.16)}
+  .ph{aspect-ratio:4/3;display:grid;place-items:center;background:linear-gradient(135deg,#e9ecef,#d5dbe4)}
+  .card .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .card h3{font-size:17px}
+  .card .desc{color:var(--muted);font-size:14px;flex:1}
+  .price{font-weight:bold;font-size:18px;color:var(--dark)}
+  .order{margin-top:8px;align-self:flex-start;background:var(--dark);color:#fff;padding:9px 18px;border-radius:9px;font-weight:bold;font-size:14px;text-decoration:none;transition:.2s}
+  .order:hover{background:var(--gold);color:#201a05}
+
+  /* шаги */
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+  .step{background:var(--card);border-radius:14px;padding:22px;box-shadow:0 2px 10px rgba(20,42,74,.07);position:relative}
+  .step b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--dark);color:var(--gold2);font-size:18px;margin-bottom:12px}
+  .step h3{font-size:17px;margin-bottom:6px}
+  .step p{color:var(--muted);font-size:15px}
+
+  /* доставка */
+  .info{background:var(--dark);color:#fff;border-radius:16px;padding:30px 28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
+  .info h3{color:var(--gold2);margin-bottom:8px;font-size:18px}
+  .info p,.info li{color:#dfe7f4;font-size:15px}
+  .info ul{padding-left:20px}
+
+  /* отзывы */
+  .rev{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+  .r{background:var(--card);border-radius:14px;padding:22px;box-shadow:0 2px 10px rgba(20,42,74,.07);border-top:3px solid var(--gold)}
+  .r p{font-size:15px;color:var(--ink)}
+  .r .who{margin-top:12px;color:var(--muted);font-size:14px;font-weight:bold}
+  .stars{color:var(--gold);letter-spacing:2px;margin-bottom:8px}
+
+  /* подвал */
+  footer{background:var(--dark2);color:#aebad0;padding:36px 0;text-align:center;font-size:15px}
+  footer a{color:var(--gold2);text-decoration:none}
+  footer .links{display:flex;gap:22px;justify-content:center;margin:14px 0;flex-wrap:wrap}
+
+  /* плавающая кнопка WhatsApp */
+  .wa-float{position:fixed;right:18px;bottom:18px;z-index:20;width:58px;height:58px;border-radius:50%;background:var(--green);display:grid;place-items:center;box-shadow:0 6px 18px rgba(37,211,102,.45);transition:.2s}
+  .wa-float:hover{transform:scale(1.08)}
+
+  /* выплывание */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s}
+  .reveal.on{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+</style>
 </head>
 <body>
-<p>Открываем магазин...</p>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top">
+      <span class="mark">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 8h12l-1.4 11H7.4z" stroke="#f0b429" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 8V6.5a3.5 3.5 0 0 1 7 0V8" stroke="#f0b429" stroke-width="2" stroke-linecap="round"/></svg>
+      </span>
+      Online Shop TJ
+    </a>
+    <nav>
+      <a href="#catalog">Каталог</a>
+      <a href="#how">Как заказать</a>
+      <a href="#delivery">Доставка</a>
+      <a href="#reviews">Отзывы</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="wrap">
+    <h1>Товары, которым доверяют — <em>с доставкой по Душанбе</em></h1>
+    <p>Выбирайте товар на витрине, отправляйте заявку — и заказ уже едет к вам. Быстро, честно и без предоплаты.</p>
+    <div class="btnrow">
+      <a class="btn btn-gold" href="#catalog">Смотреть каталог</a>
+      <a class="btn btn-wa" id="wa-hero" href="#" target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4 0-.5.1-.7l.5-.6c.1-.2.1-.3 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-.9.9-.9 2.2s.9 2.5 1.1 2.7a9.2 9.2 0 0 0 3.6 3.1c1.7.7 1.7.5 2 .4.3 0 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2l-.4-.2z"/></svg>
+        Написать в WhatsApp
+      </a>
+    </div>
+  </div>
+</div>
+
+<section id="catalog">
+  <div class="wrap">
+    <h2><span class="num">01.</span> Каталог</h2>
+    <p class="sub">Новые товары каждую неделю. Нажмите «Заказать» — откроется WhatsApp с готовым сообщением.</p>
+    <div class="grid">
+      <article class="card reveal">
+        <div class="ph"><svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#8794aa" stroke-width="1.4"><path d="M6 8h12l-1.4 11H7.4z" stroke-linejoin="round"/><path d="M8.5 8V6.5a3.5 3.5 0 0 1 7 0V8" stroke-linecap="round"/></svg></div>
+        <div class="body">
+          <h3>[Название товара]</h3>
+          <p class="desc">[Короткое описание: цвет, размер, материал]</p>
+          <span class="price">[цена] сомони</span>
+          <a class="order" href="#" data-product="[Название товара]">Заказать</a>
+        </div>
+      </article>
+      <article class="card reveal">
+        <div class="ph" style="background:linear-gradient(135deg,#e4e9f2,#c9d3e2)"><svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#8794aa" stroke-width="1.4"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9h16M9 4v5" stroke-linecap="round"/></svg></div>
+        <div class="body">
+          <h3>[Название товара]</h3>
+          <p class="desc">[Короткое описание: цвет, размер, материал]</p>
+          <span class="price">[цена] сомони</span>
+          <a class="order" href="#" data-product="[Название товара]">Заказать</a>
+        </div>
+      </article>
+      <article class="card reveal">
+        <div class="ph" style="background:linear-gradient(135deg,#efe9dd,#ddd2bc)"><svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#8794aa" stroke-width="1.4"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2" stroke-linecap="round"/></svg></div>
+        <div class="body">
+          <h3>[Название товара]</h3>
+          <p class="desc">[Короткое описание: цвет, размер, материал]</p>
+          <span class="price">[цена] сомони</span>
+          <a class="order" href="#" data-product="[Название товара]">Заказать</a>
+        </div>
+      </article>
+      <article class="card reveal">
+        <div class="ph" style="background:linear-gradient(135deg,#e2eee6,#c3d8cb)"><svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#8794aa" stroke-width="1.4"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="body">
+          <h3>[Название товара]</h3>
+          <p class="desc">[Короткое описание: цвет, размер, материал]</p>
+          <span class="price">[цена] сомони</span>
+          <a class="order" href="#" data-product="[Название товара]">Заказать</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="how" style="background:#efece4">
+  <div class="wrap">
+    <h2><span class="num">02.</span> Как заказать</h2>
+    <p class="sub">Три шага — и товар у вас</p>
+    <div class="steps">
+      <div class="step reveal"><b>1</b><h3>Выберите товар</h3><p>Посмотрите каталог и решите, что вам нравится.</p></div>
+      <div class="step reveal"><b>2</b><h3>Напишите нам</h3><p>Нажмите «Заказать» — откроется WhatsApp с готовым сообщением.</p></div>
+      <div class="step reveal"><b>3</b><h3>Получите заказ</h3><p>Мы доставим товар по Душанбе и привезём его к вашей двери.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="delivery">
+  <div class="wrap">
+    <h2><span class="num">03.</span> Доставка и оплата</h2>
+    <p class="sub">Просто и понятно</p>
+    <div class="info">
+      <div class="reveal">
+        <h3>Доставка</h3>
+        <p>Доставляем по Душанбе. Стоимость уточняйте при заказе в WhatsApp — она зависит от района.</p>
+      </div>
+      <div class="reveal">
+        <h3>Оплата</h3>
+        <ul>
+          <li>Наличными при получении</li>
+          <li>Корти Милли</li>
+          <li>Алиф Моби</li>
+        </ul>
+      </div>
+      <div class="reveal">
+        <h3>Гарантия</h3>
+        <p>Проверяйте товар при получении. Если что-то не так — сразу скажите курьеру, мы решим вопрос.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews" style="background:#efece4">
+  <div class="wrap">
+    <h2><span class="num">04.</span> Отзывы покупателей</h2>
+    <p class="sub">Купили у нас? Напишите отзыв в директ Instagram — он появится здесь</p>
+    <div class="rev">
+      <div class="r reveal">
+        <div class="stars">★★★★★</div>
+        <p>Купил(а) у нас? Поделитесь впечатлением — напишите отзыв в директ, и он появится в этом блоке первым.</p>
+        <p class="who">Ваш отзыв — здесь</p>
+      </div>
+      <div class="r reveal">
+        <div class="stars">★★★★★</div>
+        <p>Купил(а) у нас? Поделитесь впечатлением — напишите отзыв в директ, и он появится в этом блоке вторым.</p>
+        <p class="who">Ваш отзыв — здесь</p>
+      </div>
+      <div class="r reveal">
+        <div class="stars">★★★★★</div>
+        <p>Купил(а) у нас? Поделитесь впечатлением — напишите отзыв в директ, и он появится в этом блоке третьим.</p>
+        <p class="who">Ваш отзыв — здесь</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="links">
+      <a href="https://instagram.com/online_shop_tj_original" target="_blank" rel="noopener">Instagram: @online_shop_tj_original</a>
+      <a id="wa-footer" href="#" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+    <p>Online Shop Таджикистан · Душанбе · Работаем каждый день</p>
+  </div>
+</footer>
+
+<a class="wa-float" id="wa-float" href="#" target="_blank" rel="noopener" aria-label="Написать в WhatsApp">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4 0-.5.1-.7l.5-.6c.1-.2.1-.3 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-.9.9-.9 2.2s.9 2.5 1.1 2.7a9.2 9.2 0 0 0 3.6 3.1c1.7.7 1.7.5 2 .4.3 0 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2l-.4-.2z"/></svg>
+</a>
+
 <script>
-window.location.replace("https://online-shop-tj.github.io/shop/");
+/* ====== ВПИШИТЕ НОМЕР ДЯДИ ЗДЕСЬ (один раз для всего сайта) ======
+   Формат: 992 + номер без пробелов, например 992551555551 */
+var PHONE = '992XXXXXXXXX';
+var waBase = 'https://wa.me/' + PHONE + '?text=';
+
+var hello = 'Салам! Хочу сделать заказ с сайта Online Shop Таджикистан.';
+document.getElementById('wa-hero').href = waBase + encodeURIComponent(hello);
+document.getElementById('wa-footer').href = waBase + encodeURIComponent(hello);
+document.getElementById('wa-float').href = waBase + encodeURIComponent(hello);
+
+var orders = document.querySelectorAll('.order');
+for (var i = 0; i < orders.length; i++) {
+  orders[i].href = waBase + encodeURIComponent('Салам! Хочу заказать: ' + orders[i].getAttribute('data-product'));
+}
+
+/* выплывание блоков */
+var io = new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); }
+  });
+}, {threshold:.15});
+document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
 </script>
-<p><a href="https://online-shop-tj.github.io/shop/">Если ничего не происходит, нажмите здесь</a></p>
 </body>
 </html>
